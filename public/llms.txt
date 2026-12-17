@@ -1,0 +1,29 @@
+# Casa de Angélica
+
+> Four private rooms with their own entrance, bathroom and terrace in La Crucecita, Huatulco, Oaxaca, Mexico. Shared 12-meter pool with massage jets, palapa, shared kitchen and breakfast Monday to Friday. Each room is booked on Airbnb.
+
+Cuatro habitaciones independientes con entrada propia, baño privado y terraza en La Crucecita, Huatulco, Oaxaca. Alberca de 12 metros con jets, palapa, cocina común y desayuno de lunes a viernes. Cada habitación se reserva en Airbnb.
+
+## Key facts
+
+- Type: four private rooms (bed and breakfast style), host lives in a separate home on the property
+- Each room: two single beds that join into a king, private bathroom, terrace, air conditioning, desk, mini fridge, TV, WiFi
+- Groups: up to 8 guests booking all four rooms
+- Shared: 12 x 3 m pool with massage jets and night lighting, palapa, garden, shared kitchen
+- Breakfast: Monday to Friday (seasonal fruit, main dish, coffee or tea, bread). Not served on December 24 or January 1
+- Host: Angélica, Airbnb Superhost
+- Area: La Crucecita, Huatulco, Oaxaca, Mexico (exact address shared after booking)
+- Parking: free street parking
+
+## Pages
+
+- [Home](https://omgaldamez.github.io/AirbnbWeb/): rooms, photos and booking links
+- [House rules](https://omgaldamez.github.io/AirbnbWeb/reglas): rules, breakfast and check-in
+- [Location](https://omgaldamez.github.io/AirbnbWeb/ubicacion): neighborhood and nearby places
+
+## Booking
+
+- [Room 1 on Airbnb](https://www.airbnb.mx/rooms/46625675)
+- [Room 2 on Airbnb](https://www.airbnb.mx/rooms/46772860)
+- [Room 3 on Airbnb](https://www.airbnb.mx/rooms/46856882)
+- [Room 4 on Airbnb](https://www.airbnb.mx/rooms/46927938)

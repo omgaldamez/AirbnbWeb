@@ -1,0 +1,29 @@
+# Dependencias y builds
+node_modules
+dist
+dist-ssr
+*.local
+
+# Logs
+logs
+*.log
+npm-debug.log*
+
+# Variables de entorno
+.env
+.env.local
+.env.*.local
+
+# Notas locales de trabajo (no se publican)
+_local/
+
+# Material privado del alojamiento (guía de llegada, códigos, contratos)
+privado/
+
+# Editor y sistema
+.vscode/*
+!.vscode/extensions.json
+.idea
+.DS_Store
+Thumbs.db
+*.sw?

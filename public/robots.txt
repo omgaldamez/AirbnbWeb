@@ -1,0 +1,17 @@
+User-agent: *
+Allow: /
+
+# Rastreadores de asistentes de IA: permitidos para que el lugar aparezca en respuestas (GEO).
+User-agent: GPTBot
+Allow: /
+
+User-agent: ClaudeBot
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: Google-Extended
+Allow: /
+
+Sitemap: https://omgaldamez.github.io/AirbnbWeb/sitemap.xml

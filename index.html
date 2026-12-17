@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <!--
+      Mantener en sync con src/content/listing.ts, public/llms.txt y public/sitemap.xml.
+      Nunca poner dirección exacta, códigos ni teléfono aquí: el repo es público.
+      PENDIENTE: og-image.png (1200x630) y horarios de check-in y check-out.
+    -->
+    <title>Casa de Angélica | Habitaciones con alberca en La Crucecita, Huatulco</title>
+    <meta name="description" content="Cuatro habitaciones con entrada propia, baño privado y terraza en La Crucecita, Huatulco. Alberca con jets, palapa y desayuno de lunes a viernes. Reserva en Airbnb." />
+    <link rel="canonical" href="https://omgaldamez.github.io/AirbnbWeb/" />
+    <meta name="theme-color" content="#F6F7F4" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://omgaldamez.github.io/AirbnbWeb/" />
+    <meta property="og:site_name" content="Casa de Angélica" />
+    <meta property="og:locale" content="es_MX" />
+    <meta property="og:locale:alternate" content="en_US" />
+    <meta property="og:title" content="Casa de Angélica | La Crucecita, Huatulco" />
+    <meta property="og:description" content="Habitaciones con entrada propia, alberca y desayuno en La Crucecita, Huatulco." />
+    <meta property="og:image" content="https://omgaldamez.github.io/AirbnbWeb/og-image.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Alberca de Casa de Angélica con la sierra verde al fondo" />
+
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Casa de Angélica | La Crucecita, Huatulco" />
+    <meta name="twitter:description" content="Habitaciones con entrada propia, alberca y desayuno en La Crucecita, Huatulco." />
+    <meta name="twitter:image" content="https://omgaldamez.github.io/AirbnbWeb/og-image.png" />
+
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+
+    <!-- Datos estructurados. Validar en https://validator.schema.org y en Rich Results Test. -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "BedAndBreakfast",
+          "@id": "https://omgaldamez.github.io/AirbnbWeb/#casa",
+          "name": "Casa de Angélica",
+          "description": "Cuatro habitaciones independientes con entrada propia, baño privado y terraza en La Crucecita, Huatulco. Alberca de 12 metros con jets de hidromasaje, palapa, cocina común y desayuno de lunes a viernes.",
+          "url": "https://omgaldamez.github.io/AirbnbWeb/",
+          "image": ["https://omgaldamez.github.io/AirbnbWeb/images/alberca-casa-sierra.webp", "https://omgaldamez.github.io/AirbnbWeb/images/desayuno-frutas-verduras.webp"],
+          "address": {
+            "@type": "PostalAddress",
+            "addressLocality": "La Crucecita, Santa María Huatulco",
+            "addressRegion": "Oaxaca",
+            "addressCountry": "MX"
+          },
+          "numberOfRooms": 4,
+          "amenityFeature": [
+            { "@type": "LocationFeatureSpecification", "name": "Alberca con hidromasaje", "value": true },
+            { "@type": "LocationFeatureSpecification", "name": "Desayuno incluido de lunes a viernes", "value": true },
+            { "@type": "LocationFeatureSpecification", "name": "Aire acondicionado", "value": true },
+            { "@type": "LocationFeatureSpecification", "name": "WiFi", "value": true },
+            { "@type": "LocationFeatureSpecification", "name": "Estacionamiento gratuito en la calle", "value": true }
+          ],
+          "containsPlace": [
+            {
+              "@type": "HotelRoom",
+              "name": "Habitación 1",
+              "url": "https://www.airbnb.mx/rooms/46625675",
+              "bed": { "@type": "BedDetails", "numberOfBeds": 2, "typeOfBed": "Individual (se unen en king)" },
+              "occupancy": { "@type": "QuantitativeValue", "maxValue": 2 }
+            },
+            {
+              "@type": "HotelRoom",
+              "name": "Habitación 2",
+              "url": "https://www.airbnb.mx/rooms/46772860",
+              "bed": { "@type": "BedDetails", "numberOfBeds": 2, "typeOfBed": "Individual (se unen en king)" },
+              "occupancy": { "@type": "QuantitativeValue", "maxValue": 2 }
+            },
+            {
+              "@type": "HotelRoom",
+              "name": "Habitación 3",
+              "url": "https://www.airbnb.mx/rooms/46856882",
+              "bed": { "@type": "BedDetails", "numberOfBeds": 2, "typeOfBed": "Individual (se unen en king)" },
+              "occupancy": { "@type": "QuantitativeValue", "maxValue": 2 }
+            },
+            {
+              "@type": "HotelRoom",
+              "name": "Habitación 4",
+              "url": "https://www.airbnb.mx/rooms/46927938",
+              "bed": { "@type": "BedDetails", "numberOfBeds": 2, "typeOfBed": "Individual (se unen en king)" },
+              "occupancy": { "@type": "QuantitativeValue", "maxValue": 2 }
+            }
+          ],
+          "sameAs": ["https://www.airbnb.mx/rooms/46625675", "https://www.airbnb.mx/rooms/46772860", "https://www.airbnb.mx/rooms/46856882", "https://www.airbnb.mx/rooms/46927938"]
+        },
+        {
+          "@type": "WebSite",
+          "@id": "https://omgaldamez.github.io/AirbnbWeb/#website",
+          "url": "https://omgaldamez.github.io/AirbnbWeb/",
+          "name": "Casa de Angélica",
+          "inLanguage": ["es", "en"]
+        }
+      ]
+    }
+    </script>
+    <script>
+      // Aplica idioma guardado antes de pintar para que lang sea correcto desde el inicio.
+      try {
+        var l = localStorage.getItem("preferred_language");
+        if (l === "en" || l === "es") document.documentElement.lang = l;
+      } catch (e) {}
+    </script>
+    <style>
+      html { background: #F6F7F4; }
+      .seo-splash { min-height: 100vh; display: flex; flex-direction: column; justify-content: center; max-width: 40rem; margin: 0 auto; padding: 0 1.5rem; font-family: ui-sans-serif, system-ui, sans-serif; font-size: .9rem; line-height: 1.6; color: #3c555d; }
+      .seo-splash h1 { font-size: 1.1rem; font-weight: 600; margin: 0 0 .5rem; color: #16313A; }
+      .seo-splash p { margin: 0 0 .5rem; }
+      .seo-splash a { color: inherit; }
+      .seo-splash .seo-bar { width: 3rem; height: 3px; margin-bottom: 1.25rem; border-radius: 2px; background: #0B8BB3; animation: seo-pulse 1.2s ease-in-out infinite; }
+      @keyframes seo-pulse { 0%, 100% { opacity: .35; } 50% { opacity: 1; } }
+    </style>
+  </head>
+
+  <body>
+    <div id="root">
+      <!-- Pantalla de carga con contenido para buscadores y lectores sin JavaScript. React la reemplaza al cargar. -->
+      <main class="seo-splash">
+        <div class="seo-bar" aria-hidden="true"></div>
+        <h1>Casa de Angélica, habitaciones con alberca en La Crucecita, Huatulco</h1>
+        <p>Cuatro habitaciones independientes con entrada propia, baño privado, terraza y aire acondicionado. Alberca de 12 metros con jets, palapa, cocina común y desayuno de lunes a viernes. Hasta 8 personas reservando las cuatro.</p>
+        <p>Four private rooms with their own entrance, bathroom, terrace and air conditioning in La Crucecita, Huatulco. 12-meter pool with jets, palapa, shared kitchen and breakfast Monday to Friday.</p>
+        <nav>
+          <a href="./reglas">Reglas de la casa</a>,
+          <a href="./ubicacion">Ubicación</a>,
+          <a href="https://www.airbnb.mx/rooms/46625675">Habitación 1</a>,
+          <a href="https://www.airbnb.mx/rooms/46772860">Habitación 2</a>,
+          <a href="https://www.airbnb.mx/rooms/46856882">Habitación 3</a>,
+          <a href="https://www.airbnb.mx/rooms/46927938">Habitación 4</a>
+        </nav>
+      </main>
+    </div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
