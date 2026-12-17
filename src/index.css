@@ -3,24 +3,26 @@
 @tailwind utilities;
 
 /*
-  Dirección visual 1, "Cal y alberca" (ver docs/UI-REFERENCIAS.md).
-  Los colores salen de la casa: muro de cal, agua de la alberca, sierra, madera de la palapa.
-  Para cambiar la identidad visual se editan solo estos valores.
+  Paleta "Amanecer en Cacaluta" (elegida el 2026-12-16, ver docs/UI-REFERENCIAS.md):
+  la primera luz sobre la bahía. Cielo claro, mar azul profundo, durazno, arena y coral.
+  Para cambiar la identidad visual se editan solo estos valores y las fuentes de src/main.tsx.
 */
 @layer base {
   :root {
-    --background: 80 14% 96%;        /* cal #F6F7F4 */
-    --foreground: 196 45% 16%;       /* tinta azul #16313A */
-    --muted: 90 8% 91%;
-    --muted-foreground: 196 14% 34%;
-    --primary: 194 88% 37%;          /* agua #0B8BB3 */
-    --primary-foreground: 80 14% 97%;
-    --sierra: 140 32% 27%;           /* #2E5A3C */
-    --parota: 20 54% 35%;            /* madera de la palapa #8A4B2A */
-    --border: 196 12% 84%;
+    --background: 190 37% 97%;       /* cielo #F4F9FA */
+    --foreground: 200 49% 18%;       /* tinta #183746 */
+    --muted: 194 32% 92%;
+    --muted-foreground: 200 19% 38%; /* #4E6672 */
+    --primary: 196 52% 30%;          /* mar #245E73 */
+    --primary-foreground: 0 0% 100%;
+    --durazno: 18 79% 79%;           /* #F4B9A0 */
+    --coral: 10 56% 52%;             /* #C9573F */
+    --arena: 37 83% 81%;             /* #F7D9A8 */
+    --border: 193 28% 86%;           /* #D3E2E6 */
     --card: 0 0% 100%;
-    --radius: 0.25rem;
-    --font-sans: "Archivo Variable", ui-sans-serif, system-ui, sans-serif;
+    --radius: 1rem;
+    --font-sans: "Source Sans 3 Variable", ui-sans-serif, system-ui, sans-serif;
+    --font-display: "Petrona Variable", Georgia, serif;
   }
 
   html {
@@ -30,7 +32,6 @@
 
   body {
     @apply bg-background text-foreground font-sans;
-    font-stretch: 100%;
   }
 
   :focus-visible {
@@ -46,18 +47,18 @@
 }
 
 @layer components {
-  /* Títulos en Archivo expandida: la tipografía es parte del diseño. */
+  /* Títulos en Petrona ligera: tranquila, con aire. */
   .display {
-    font-stretch: 125%;
-    font-weight: 800;
-    letter-spacing: -0.02em;
-    line-height: 0.92;
+    font-family: var(--font-display);
+    font-weight: 380;
+    letter-spacing: -0.015em;
+    line-height: 1;
   }
   .heading {
-    font-stretch: 118%;
-    font-weight: 700;
+    font-family: var(--font-display);
+    font-weight: 420;
     letter-spacing: -0.01em;
-    line-height: 1.05;
+    line-height: 1.12;
   }
 }
 

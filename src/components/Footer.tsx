@@ -5,7 +5,7 @@ import { useLang } from "@/lib/i18n";
 export function Footer() {
   const { t } = useLang();
   return (
-    <footer className="mt-24 bg-sierra text-primary-foreground">
+    <footer className="mt-24 bg-foreground text-primary-foreground">
       <div className="container flex flex-col gap-6 py-12 md:flex-row md:items-end md:justify-between">
         <div>
           <p className="heading text-2xl">{listing.name}</p>

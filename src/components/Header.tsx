@@ -23,7 +23,7 @@ export function Header() {
           <button
             type="button"
             onClick={() => setLang(lang === "es" ? "en" : "es")}
-            className="rounded border border-border px-2 py-1 text-xs text-muted-foreground hover:text-foreground"
+            className="rounded-full border border-border px-3 py-1.5 text-xs text-muted-foreground hover:text-foreground"
             aria-label={lang === "es" ? "Switch to English" : "Cambiar a español"}
           >
             {lang === "es" ? "English" : "Español"}

@@ -63,7 +63,7 @@ export function Narrative() {
     <section aria-label="Casa de Angélica" className="container mt-24 md:mt-32">
       <div className="grid gap-10 md:grid-cols-12">
         <div className="hidden md:col-span-6 md:block">
-          <div className="sticky top-24 aspect-[4/5] w-full overflow-hidden bg-muted">
+          <div className="sticky top-24 aspect-[4/5] w-full overflow-hidden rounded-xl bg-muted">
             {scenes.map((s, i) => {
               const isActive = i === active;
               const isPrev = i === prev;
@@ -89,7 +89,7 @@ export function Narrative() {
               ref={(el) => (refs.current[i] = el)}
               className="flex flex-col justify-center py-10 md:min-h-[85vh] md:py-0"
             >
-              <div className="mb-6 aspect-[4/3] w-full overflow-hidden bg-muted md:hidden">
+              <div className="mb-6 aspect-[4/3] w-full overflow-hidden rounded-xl bg-muted md:hidden">
                 <HexImage photo={s.photo} shown={seen.has(i)} ratio={4 / 3} />
               </div>
               <h2 className="heading text-3xl md:text-4xl">{pick(s.title)}</h2>

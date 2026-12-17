@@ -36,10 +36,10 @@ export default function Location() {
       )}
 
       <div className="mt-10 grid gap-3 md:grid-cols-2">
-        <figure className="aspect-[4/3] overflow-hidden bg-muted">
+        <figure className="aspect-[4/3] overflow-hidden rounded-xl bg-muted">
           <Img photo={photos.kiosko} />
         </figure>
-        <figure className="aspect-[4/3] overflow-hidden bg-muted">
+        <figure className="aspect-[4/3] overflow-hidden rounded-xl bg-muted">
           <Img photo={photos.playa} />
         </figure>
       </div>
@@ -47,7 +47,7 @@ export default function Location() {
       <h2 className="heading mt-12 text-3xl">{t("nearby")}</h2>
       <ul className="mt-6 space-y-3 text-lg">
         {listing.nearby.map((n, i) => (
-          <li key={i} className="border-l-2 border-parota pl-4">{pick(n)}</li>
+          <li key={i} className="border-l-2 border-coral pl-4">{pick(n)}</li>
         ))}
       </ul>
     </section>

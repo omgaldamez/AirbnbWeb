@@ -36,7 +36,7 @@ export function Gallery({ photos }: { photos: Photo[] }) {
   return (
     <div className="grid gap-3 md:grid-cols-12">
       {photos.map((p, i) => (
-        <figure key={p.src} className={`aspect-[4/3] overflow-hidden bg-muted ${spans[i % spans.length]}`}>
+        <figure key={p.src} className={`aspect-[4/3] overflow-hidden rounded-xl bg-muted ${spans[i % spans.length]}`}>
           <Img photo={p} />
         </figure>
       ))}

@@ -52,9 +52,12 @@ export default function Home() {
           </div>
         </div>
         <div className="md:col-span-5">
-          <div className="aspect-[4/5] overflow-hidden bg-muted">
+          <div className="aspect-[4/5] overflow-hidden rounded-t-xl bg-muted">
             <Img photo={photos.alberca} priority sizes="(min-width: 768px) 42vw, 100vw" />
           </div>
+          {/* Franjas de amanecer bajo la foto */}
+          <div className="h-1 bg-arena" aria-hidden="true" />
+          <div className="h-1 bg-durazno" aria-hidden="true" />
         </div>
       </section>
 
@@ -66,7 +69,7 @@ export default function Home() {
           <div className="md:col-span-5">
             <h2 className="heading text-4xl md:text-5xl">{t("roomsTitle")}</h2>
             <p className="mt-4 text-lg text-muted-foreground">{t("roomsIntro")}</p>
-            <div className="mt-8 aspect-[4/3] overflow-hidden bg-muted">
+            <div className="mt-8 aspect-[4/3] overflow-hidden rounded-xl bg-muted">
               <Img photo={photos.camaTv} />
             </div>
             <h3 className="mt-8 text-sm font-semibold">{t("everyRoom")}</h3>
@@ -82,7 +85,7 @@ export default function Home() {
               {rooms.map((r) => (
                 <li key={r.number} className="flex flex-wrap items-center justify-between gap-4 border-b border-border py-6">
                   <div className="flex items-baseline gap-5">
-                    <span className="display w-12 text-6xl text-primary" aria-hidden="true">
+                    <span className="display w-12 text-6xl text-coral" aria-hidden="true">
                       {r.number}
                     </span>
                     <div>
@@ -99,7 +102,7 @@ export default function Home() {
                     target="_blank"
                     rel="noopener"
                     aria-label={`${t("book")}: ${t("room")} ${r.number}`}
-                    className="rounded border border-foreground px-4 py-2 text-sm font-semibold transition-colors hover:bg-foreground hover:text-background"
+                    className="rounded-full border border-foreground px-5 py-2.5 text-sm font-semibold transition-colors hover:bg-foreground hover:text-background"
                   >
                     {t("book")}
                   </a>
@@ -107,9 +110,9 @@ export default function Home() {
               ))}
             </ul>
 
-            <div className="mt-10 bg-sierra p-8 text-primary-foreground">
+            <div className="mt-10 rounded-xl bg-durazno p-8 text-foreground">
               <h3 className="heading text-2xl">{t("groupTitle")}</h3>
-              <p className="mt-3 max-w-md leading-relaxed opacity-90">{t("groupText")}</p>
+              <p className="mt-3 max-w-md leading-relaxed">{t("groupText")}</p>
             </div>
           </div>
         </div>
@@ -118,14 +121,14 @@ export default function Home() {
       {/* Espacios compartidos */}
       <section className="container mt-24 md:mt-32">
         <div className="grid gap-10 md:grid-cols-12 md:items-center">
-          <div className="aspect-[4/3] overflow-hidden bg-muted md:col-span-7">
+          <div className="aspect-[4/3] overflow-hidden rounded-xl bg-muted md:col-span-7">
             <Img photo={photos.cocina} />
           </div>
           <div className="md:col-span-4 md:col-start-9">
             <h2 className="heading text-3xl md:text-4xl">{t("commonTitle")}</h2>
             <ul className="mt-6 space-y-3 text-lg leading-snug">
               {listing.common.map((c) => (
-                <li key={c.es} className="border-l-2 border-parota pl-4">
+                <li key={c.es} className="border-l-2 border-coral pl-4">
                   {pick(c)}
                 </li>
               ))}
