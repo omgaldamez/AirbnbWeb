@@ -5,6 +5,7 @@ import { useLang } from "@/lib/i18n";
 import { Seo } from "@/components/Seo";
 import { Img, Gallery } from "@/components/Gallery";
 import { Narrative } from "@/components/Narrative";
+import { MotionVideo } from "@/components/MotionVideo";
 import { BookButton } from "@/components/BookButton";
 
 export default function Home() {
@@ -58,6 +59,21 @@ export default function Home() {
           {/* Franjas de amanecer bajo la foto */}
           <div className="h-1 bg-arena" aria-hidden="true" />
           <div className="h-1 bg-durazno" aria-hidden="true" />
+        </div>
+      </section>
+
+      {/* Motion graphic */}
+      <section className="container mt-20 md:mt-28">
+        <div className="grid items-center gap-10 md:grid-cols-12">
+          <div className="md:col-span-5 md:col-start-2">
+            <h2 className="heading text-3xl md:text-5xl">{t("videoTitle")}</h2>
+            <p className="mt-4 max-w-md text-lg leading-relaxed text-muted-foreground">{t("videoText")}</p>
+          </div>
+          <div className="mx-auto w-full max-w-[360px] md:col-span-4 md:col-start-8">
+            <div className="aspect-[9/16] overflow-hidden rounded-[28px] bg-muted shadow-[0_24px_60px_-30px_hsl(var(--foreground)/0.45)]">
+              <MotionVideo />
+            </div>
+          </div>
         </div>
       </section>
 

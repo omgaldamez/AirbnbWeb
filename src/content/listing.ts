@@ -27,6 +27,13 @@ export interface Room {
   reviews: number;
 }
 
+export interface Nearby {
+  id: "centro" | "santacruz" | "chahue" | "laentrega" | "maguey" | "ado" | "aeropuerto";
+  kind: "lugar" | "bahia" | "transporte";
+  label: Bilingual;
+  minutes: number;
+}
+
 export interface Experience {
   title: Bilingual;
   text: Bilingual;
@@ -137,12 +144,35 @@ export const listing = {
     { es: "[[Mascotas: sí / no / con condiciones]]", en: "[[Pets: yes / no / with conditions]]" },
   ] as Bilingual[],
 
-  // PENDIENTE: tiempos reales a pie o en auto.
+  // Tiempos en auto aproximados desde la casa. Aeropuerto: unos 21 min desde La Crucecita según traslados publicados.
+  // PENDIENTE: Angélica confirma todos (sección 7 del cuestionario).
   nearby: [
-    { es: "Centro de La Crucecita: [[N]] minutos", en: "La Crucecita town center: [[N]] minutes" },
-    { es: "Bahía de Chahué: [[N]] minutos", en: "Chahué Bay: [[N]] minutes" },
-    { es: "Aeropuerto de Huatulco: [[N]] minutos", en: "Huatulco airport: [[N]] minutes" },
-  ] as Bilingual[],
+    { id: "centro", kind: "lugar", label: { es: "Centro de La Crucecita", en: "La Crucecita town center" }, minutes: 5 },
+    { id: "santacruz", kind: "bahia", label: { es: "Bahía de Santa Cruz Huatulco", en: "Santa Cruz Huatulco Bay" }, minutes: 7 },
+    { id: "chahue", kind: "bahia", label: { es: "Bahía de Chahué", en: "Chahué Bay" }, minutes: 5 },
+    { id: "laentrega", kind: "bahia", label: { es: "Bahía La Entrega", en: "La Entrega Bay" }, minutes: 12 },
+    { id: "maguey", kind: "bahia", label: { es: "Bahía Maguey", en: "Maguey Bay" }, minutes: 15 },
+    { id: "ado", kind: "transporte", label: { es: "Terminal de autobuses ADO", en: "ADO bus station" }, minutes: 5 },
+    { id: "aeropuerto", kind: "transporte", label: { es: "Aeropuerto de Huatulco", en: "Huatulco airport" }, minutes: 25 },
+  ] as Nearby[],
+
+  // Cómo moverse. PENDIENTE: Angélica especifica cómo pedir taxi y qué tours recomienda u organiza.
+  transport: [
+    {
+      title: { es: "Taxis por llamada", en: "Taxis on call" },
+      text: {
+        es: "Hay taxis disponibles por llamada para ir a las bahías, al centro o al aeropuerto. [[Cómo pedirlo: Angélica te ayuda a llamarlo o número del sitio de taxis.]]",
+        en: "Taxis are available on call to the bays, the town center or the airport. [[How to book: Angélica can call one for you, or the taxi stand number.]]",
+      },
+    },
+    {
+      title: { es: "Tours", en: "Tours" },
+      text: {
+        es: "[[Tours que Angélica recomienda u organiza: por ejemplo, lancha por las bahías, fincas de café o snorkel.]]",
+        en: "[[Tours Angélica recommends or arranges: for example, boat tour of the bays, coffee farms or snorkeling.]]",
+      },
+    },
+  ] as { title: Bilingual; text: Bilingual }[],
 
   reviews: [] as Review[],
 
@@ -203,8 +233,8 @@ export const scenes: Scene[] = [
     id: "huatulco",
     title: { es: "Huatulco a unos minutos", en: "Huatulco, minutes away" },
     text: {
-      es: "En La Crucecita, a [[N]] minutos del centro y a [[N]] de la playa.",
-      en: "In La Crucecita, [[N]] minutes from the town center and [[N]] from the beach.",
+      es: "En La Crucecita, a 5 minutos en auto del centro, a 7 de la bahía de Santa Cruz y a 25 del aeropuerto.",
+      en: "In La Crucecita, a 5-minute drive from the town center, 7 from Santa Cruz Bay and 25 from the airport.",
     },
     photo: photos.playa,
   },
@@ -241,6 +271,11 @@ export const ui: Record<string, Bilingual> = {
     en: "Book all four rooms and up to 8 people can stay, with the pool and palapa to yourselves.",
   },
   commonTitle: { es: "Espacios compartidos", en: "Shared spaces" },
+  videoTitle: { es: "La casa en un minuto", en: "The house in one minute" },
+  videoText: {
+    es: "Angélica, las habitaciones, el desayuno, la palapa y la alberca, las bahías cercanas, taxis y tours.",
+    en: "Angélica, the rooms, breakfast, the palapa and pool, nearby bays, taxis and tours.",
+  },
   experiencesTitle: { es: "Experiencias y servicios", en: "Experiences and services" },
   included: { es: "Incluido", en: "Included" },
   extra: { es: "Con costo adicional", en: "Extra cost" },
@@ -250,7 +285,14 @@ export const ui: Record<string, Bilingual> = {
     es: "La dirección exacta se comparte al confirmar la reserva.",
     en: "The exact address is shared once your booking is confirmed.",
   },
-  nearby: { es: "Cerca de la casa", en: "Near the house" },
+  nearby: { es: "Tiempos en auto desde la casa", en: "Driving times from the house" },
+  approxTimes: { es: "Tiempos aproximados en auto.", en: "Approximate driving times." },
+  kindBahia: { es: "Bahías", en: "Bays" },
+  kindLugar: { es: "Centro", en: "Town center" },
+  kindTransporte: { es: "Transporte", en: "Transport" },
+  minutes: { es: "min", en: "min" },
+  gettingAround: { es: "Cómo moverte", en: "Getting around" },
+  mapCredit: { es: "Mapa de referencia. Costa: © colaboradores de OpenStreetMap (ODbL).", en: "Reference map. Coastline: © OpenStreetMap contributors (ODbL)." },
   notFound: { es: "Esta página no existe.", en: "This page does not exist." },
   backHome: { es: "Volver al inicio", en: "Back to home" },
 };
