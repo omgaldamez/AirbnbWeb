@@ -1,6 +1,7 @@
 import type { Photo } from "@/content/listing";
 import { small } from "@/content/listing";
 import { useLang } from "@/lib/i18n";
+import { WaveReveal } from "./WaveReveal";
 
 const base = import.meta.env.BASE_URL;
 
@@ -37,7 +38,7 @@ export function Gallery({ photos }: { photos: Photo[] }) {
     <div className="grid gap-3 md:grid-cols-12">
       {photos.map((p, i) => (
         <figure key={p.src} className={`aspect-[4/3] overflow-hidden rounded-xl bg-muted ${spans[i % spans.length]}`}>
-          <Img photo={p} />
+          <WaveReveal className="h-full w-full"><Img photo={p} /></WaveReveal>
         </figure>
       ))}
     </div>

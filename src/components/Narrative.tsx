@@ -1,10 +1,10 @@
 import { useEffect, useRef, useState } from "react";
 import { scenes } from "@/content/listing";
 import { useLang } from "@/lib/i18n";
-import { HexImage } from "./HexImage";
+import { WaveImage } from "./WaveImage";
 
 // Recorrido narrativo (docs/MOTION-NARRATIVA.md).
-// Escritorio: la foto queda fija a la izquierda y cambia por celdas hexagonales al avanzar el texto.
+// Escritorio: la foto queda fija a la izquierda y entra como una ola al avanzar el texto.
 // Móvil: cada escena muestra su foto al entrar en pantalla.
 export function Narrative() {
   const { pick } = useLang();
@@ -52,10 +52,10 @@ export function Narrative() {
     };
   }, []);
 
-  // Cuando termina de armarse la foto nueva, la anterior deja de mostrarse debajo.
+  // Cuando la ola termina de cubrir el marco, la anterior deja de mostrarse debajo.
   useEffect(() => {
     if (prev === null) return;
-    const t = window.setTimeout(() => setPrev(null), 1100);
+    const t = window.setTimeout(() => setPrev(null), 1500);
     return () => window.clearTimeout(t);
   }, [prev, active]);
 
@@ -74,7 +74,7 @@ export function Narrative() {
                   style={{ zIndex: isActive ? 2 : isPrev ? 1 : 0, visibility: isActive || isPrev ? "visible" : "hidden" }}
                   aria-hidden={!isActive}
                 >
-                  <HexImage photo={s.photo} shown={isActive || isPrev} ratio={0.8} large />
+                  <WaveImage photo={s.photo} shown={isActive || isPrev} ratio={0.8} large />
                 </div>
               );
             })}
@@ -90,7 +90,7 @@ export function Narrative() {
               className="flex flex-col justify-center py-10 md:min-h-[85vh] md:py-0"
             >
               <div className="mb-6 aspect-[4/3] w-full overflow-hidden rounded-xl bg-muted md:hidden">
-                <HexImage photo={s.photo} shown={seen.has(i)} ratio={4 / 3} />
+                <WaveImage photo={s.photo} shown={seen.has(i)} ratio={4 / 3} />
               </div>
               <h2 className="heading text-3xl md:text-4xl">{pick(s.title)}</h2>
               <p className="mt-4 max-w-prose text-lg leading-relaxed text-muted-foreground">{pick(s.text)}</p>

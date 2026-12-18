@@ -58,6 +58,13 @@ const p = (name: string, width: number, height: number, es: string, en: string):
   alt: { es, en },
 });
 
+// Versión del video de la portada. "fotos": recorrido con las fotos de la casa (sin sonido).
+// "acuarela": diario pintado con oleaje, bienteveo y carpintero (con botón para activar el sonido).
+export const motionVersion: "fotos" | "acuarela" = "fotos";
+// Créditos de las grabaciones de la versión en acuarela (xeno-canto, CC BY-NC-SA).
+export const audioCredits =
+  "Sonidos. Bienteveo: Manuel Grosselet, La Crucecita (XC1088263); Richard E. Webster, Pluma Hidalgo (XC925828). Carpintero cariamarillo: Andrew Spencer, Parque Eco-arqueológico Copalita, La Crucecita (XC190557); Richard E. Webster, Parque Nacional Huatulco (XC928162). Grabaciones de xeno-canto.org, licencia CC BY-NC-SA. Oleaje: Mixkit.";
+
 export const photos = {
   alberca: p("alberca-casa-sierra", 1920, 2558, "Alberca de 12 metros junto a la casa, con la sierra verde al fondo", "12-meter pool beside the house, with the green hills behind"),
   desayuno: p("desayuno-frutas-verduras", 1920, 1437, "Fruta y verdura fresca sobre una tabla de madera para el desayuno", "Fresh fruit and vegetables on a wooden board for breakfast"),

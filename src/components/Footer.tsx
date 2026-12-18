@@ -1,3 +1,4 @@
+import { WaveEdge } from "./WaveEdge";
 import { Link } from "react-router-dom";
 import { listing } from "@/content/listing";
 import { useLang } from "@/lib/i18n";
@@ -5,7 +6,8 @@ import { useLang } from "@/lib/i18n";
 export function Footer() {
   const { t } = useLang();
   return (
-    <footer className="mt-24 bg-foreground text-primary-foreground">
+    <footer className="relative mt-24 bg-foreground text-primary-foreground">
+      <WaveEdge className="absolute inset-x-0 -top-[23px]" height={24} layers={[{ fill: "fill-foreground", y: 9, amp: 3.2 }]} />
       <div className="container flex flex-col gap-6 py-12 md:flex-row md:items-end md:justify-between">
         <div>
           <p className="heading text-2xl">{listing.name}</p>

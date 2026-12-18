@@ -45,3 +45,14 @@ Funciona, pero el resultado se siente básico porque todo está hecho a mano. La
 3. **Ilustración:** **Rive** para una animación de la alberca de día a noche que reaccione al scroll.
 
 Pendiente: comparar con las librerías del video que Omar va a compartir.
+
+
+## Lemo-Opuscar (estilo Watercolor Brush)
+
+Repositorio: https://github.com/lemomo-ai/lemo-opuscar. Biblioteca de 99 estilos de película hechos en código para agentes. El código es MIT; las guías (`STYLE.md`) son CC BY-NC 4.0 con un permiso adicional que deja usarlas para hacer películas propias, también comerciales. Las películas que uno hace son suyas y no piden crédito.
+
+Se usó su motor de pinceladas (`engine.js`, MIT) para la versión en acuarela del video: diario de viaje que se pinta solo, con el bienteveo y el carpintero pintados con nota a mano, el mapa de las bahías pintado sobre la costa de OpenStreetMap y una ola en cada cambio de escena. Fuente en `_local/acuarela/`.
+
+Para cambiar el video de la portada: `motionVersion` en `src/content/listing.ts` (`"fotos"` o `"acuarela"`).
+
+Sonido: el paisaje sonoro actual está sintetizado en código (oleaje, canto del bienteveo, redoble del carpintero). Para usar grabaciones reales de Huatulco hace falta una licencia que permita uso comercial: en xeno-canto solo sirven las grabaciones CC BY o CC BY-SA (la mayoría son CC BY-NC-SA, que no sirve para un alojamiento que cobra), o un permiso por escrito del autor.

@@ -63,21 +63,70 @@
 }
 
 /*
-  Recorrido narrativo: cada foto aparece por celdas hexagonales, como el adoquín de la palapa.
-  Las celdas son una máscara SVG; su retraso se calcula en HexImage.tsx.
+  Recorrido narrativo y fotos: cada foto entra como sube la marea.
+  La ola es una máscara SVG (WaveImage.tsx); la espuma es la línea clara que la acompaña.
 */
-.hex-mask-cell {
-  opacity: 0;
+.wave-image .wave-rise {
+  transform: translateY(var(--wave-h));
   transition: none;
 }
-[data-shown="true"] .hex-mask-cell {
-  opacity: 1;
-  transition: opacity 480ms cubic-bezier(0.16, 1, 0.3, 1);
+.wave-image .wave-foam {
+  opacity: 0;
+}
+.wave-image[data-shown="true"] .wave-rise {
+  transform: translateY(-10px);
+  transition: transform 1.35s cubic-bezier(0.33, 0, 0.18, 1);
+}
+.wave-image[data-shown="true"] .wave-foam {
+  animation: wave-foam 1.45s ease-out forwards;
+}
+.wave-image[data-shown="true"] .wave-drift {
+  animation: wave-drift 1.4s cubic-bezier(0.37, 0, 0.63, 1) forwards;
+}
+@keyframes wave-foam {
+  0% { opacity: 0.95; }
+  70% { opacity: 0.8; }
+  100% { opacity: 0; }
+}
+@keyframes wave-drift {
+  from { transform: translateX(0); }
+  to { transform: translateX(-16px); }
+}
+
+/* Fotos sueltas (habitaciones, espacios, galería): una cortina con borde de ola sube y las descubre. */
+.wave-reveal .wave-curtain-move {
+  transform: translate(0, 6px);
+}
+.wave-reveal[data-shown="true"] .wave-curtain-move {
+  transform: translate(-38px, -112px);
+  transition: transform 1.3s cubic-bezier(0.45, 0, 0.2, 1);
 }
 @media (prefers-reduced-motion: reduce) {
-  [data-shown="true"] .hex-mask-cell {
+  .wave-reveal[data-shown="true"] .wave-curtain-move { transition: none; }
+}
+
+/* Bordes de ola: separan el hero y el pie de página. Se mueven muy despacio. */
+.wave-edge path {
+  animation: wave-edge 14s ease-in-out infinite alternate;
+}
+.wave-edge path + path {
+  animation-duration: 19s;
+  animation-direction: alternate-reverse;
+}
+@keyframes wave-edge {
+  from { transform: translateX(0); }
+  to { transform: translateX(-60px); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .wave-image[data-shown="true"] .wave-rise {
+    transform: translateY(-10px);
     transition: none;
-    transition-delay: 0ms !important;
+  }
+  .wave-image[data-shown="true"] .wave-foam,
+  .wave-image[data-shown="true"] .wave-drift,
+  .wave-edge path {
+    animation: none;
   }
 }
 

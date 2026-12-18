@@ -3,6 +3,7 @@ import { useLang } from "@/lib/i18n";
 import { Seo } from "@/components/Seo";
 import { Img } from "@/components/Gallery";
 import { HuatulcoMap } from "@/components/HuatulcoMap";
+import { WaveReveal } from "@/components/WaveReveal";
 
 export default function Location() {
   const { t, pick, lang } = useLang();
@@ -40,10 +41,10 @@ export default function Location() {
 
       <div className="mt-12 grid gap-3 md:grid-cols-2">
         <figure className="aspect-[4/3] overflow-hidden rounded-xl bg-muted">
-          <Img photo={photos.kiosko} />
+          <WaveReveal className="h-full w-full"><Img photo={photos.kiosko} /></WaveReveal>
         </figure>
         <figure className="aspect-[4/3] overflow-hidden rounded-xl bg-muted">
-          <Img photo={photos.playa} />
+          <WaveReveal className="h-full w-full"><Img photo={photos.playa} /></WaveReveal>
         </figure>
       </div>
     </section>

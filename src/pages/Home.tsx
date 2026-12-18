@@ -1,12 +1,14 @@
 import { useEffect } from "react";
 import { useLocation } from "react-router-dom";
-import { listing, photos, gallery } from "@/content/listing";
+import { audioCredits, gallery, listing, motionVersion, photos } from "@/content/listing";
 import { useLang } from "@/lib/i18n";
 import { Seo } from "@/components/Seo";
 import { Img, Gallery } from "@/components/Gallery";
 import { Narrative } from "@/components/Narrative";
 import { MotionVideo } from "@/components/MotionVideo";
+import { WaveEdge } from "@/components/WaveEdge";
 import { BookButton } from "@/components/BookButton";
+import { WaveReveal } from "@/components/WaveReveal";
 
 export default function Home() {
   const { t, pick, lang } = useLang();
@@ -53,12 +55,19 @@ export default function Home() {
           </div>
         </div>
         <div className="md:col-span-5">
-          <div className="aspect-[4/5] overflow-hidden rounded-t-xl bg-muted">
+          <div className="relative aspect-[4/5] overflow-hidden rounded-t-xl bg-muted">
             <Img photo={photos.alberca} priority sizes="(min-width: 768px) 42vw, 100vw" />
+            {/* La foto termina en oleaje: arena, durazno y el color de la página */}
+            <WaveEdge
+              className="absolute inset-x-0 bottom-0"
+              height={34}
+              layers={[
+                { fill: "fill-arena", y: 10, amp: 3.5 },
+                { fill: "fill-durazno", y: 17, amp: 3, phase: 60 },
+                { fill: "fill-background", y: 25, amp: 2.6, phase: 140 },
+              ]}
+            />
           </div>
-          {/* Franjas de amanecer bajo la foto */}
-          <div className="h-1 bg-arena" aria-hidden="true" />
-          <div className="h-1 bg-durazno" aria-hidden="true" />
         </div>
       </section>
 
@@ -73,6 +82,7 @@ export default function Home() {
             <div className="aspect-[9/16] overflow-hidden rounded-[28px] bg-muted shadow-[0_24px_60px_-30px_hsl(var(--foreground)/0.45)]">
               <MotionVideo />
             </div>
+            {motionVersion === "acuarela" && <p className="mt-3 text-xs leading-relaxed text-muted-foreground">{audioCredits}</p>}
           </div>
         </div>
       </section>
@@ -86,7 +96,7 @@ export default function Home() {
             <h2 className="heading text-4xl md:text-5xl">{t("roomsTitle")}</h2>
             <p className="mt-4 text-lg text-muted-foreground">{t("roomsIntro")}</p>
             <div className="mt-8 aspect-[4/3] overflow-hidden rounded-xl bg-muted">
-              <Img photo={photos.camaTv} />
+              <WaveReveal className="h-full w-full"><Img photo={photos.camaTv} /></WaveReveal>
             </div>
             <h3 className="mt-8 text-sm font-semibold">{t("everyRoom")}</h3>
             <ul className="mt-3 grid gap-x-6 gap-y-2 text-muted-foreground sm:grid-cols-2">
@@ -138,7 +148,7 @@ export default function Home() {
       <section className="container mt-24 md:mt-32">
         <div className="grid gap-10 md:grid-cols-12 md:items-center">
           <div className="aspect-[4/3] overflow-hidden rounded-xl bg-muted md:col-span-7">
-            <Img photo={photos.cocina} />
+            <WaveReveal className="h-full w-full"><Img photo={photos.cocina} /></WaveReveal>
           </div>
           <div className="md:col-span-4 md:col-start-9">
             <h2 className="heading text-3xl md:text-4xl">{t("commonTitle")}</h2>
