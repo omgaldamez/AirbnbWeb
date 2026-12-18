@@ -32,12 +32,21 @@ export default function Home() {
       : `Over ${totalReviews} reviews on Airbnb. All four rooms are rated ${floor} or higher.`;
 
   return (
-    <>
+    <div className="relative isolate">
       <Seo
         title={`${listing.name} | Habitaciones con alberca en ${area.neighborhood}, ${area.city}`}
         description={pick(listing.tagline)}
         path="/"
       />
+
+      {/* Dibujos tenues en los costados, alternando izquierda y derecha (solo en pantallas anchas) */}
+      <div aria-hidden="true" className="pointer-events-none absolute inset-x-0 top-0 -z-10 hidden h-full overflow-hidden md:block">
+        <Painted name="carpintero" reveal={false} className="absolute -left-6 top-[14%] w-24 opacity-[0.16] lg:w-28" />
+        <Painted name="palmera" reveal={false} className="absolute -right-16 top-[30%] w-48 opacity-[0.12]" />
+        <Painted name="carpintero" reveal={false} className="absolute -right-4 top-[50%] w-24 -scale-x-100 opacity-[0.16] lg:w-28" />
+        <Painted name="bienteveo" reveal={false} className="absolute -left-24 top-[66%] w-60 opacity-[0.13]" />
+        <Painted name="carpintero" reveal={false} className="absolute -left-6 top-[82%] w-24 opacity-[0.14] lg:w-28" />
+      </div>
 
       {/* Portada */}
       <section className="container grid gap-8 pt-8 md:grid-cols-12 md:items-end md:pt-14">
@@ -82,7 +91,7 @@ export default function Home() {
             <p className="mt-4 max-w-md text-lg leading-relaxed text-muted-foreground">{t("videoText")}</p>
             <figure className="mt-8 max-w-sm" aria-hidden="true">
               <Painted name="bienteveo" className="w-64 md:w-80" />
-              <HandNote className="mt-1 text-2xl text-foreground">Luis bienteveo</HandNote>
+              <HandNote className="mt-1 text-2xl text-foreground">{lang === "es" ? "Luis bienteveo" : "Great kiskadee"}</HandNote>
               <HandNote className="text-lg text-primary">Pitangus sulphuratus</HandNote>
             </figure>
           </div>
@@ -90,7 +99,7 @@ export default function Home() {
             <div className="aspect-[9/16] overflow-hidden rounded-[28px] bg-muted shadow-[0_24px_60px_-30px_hsl(var(--foreground)/0.45)]">
               <MotionVideo />
             </div>
-            {motionVersion === "acuarela" && <p className="mt-3 text-xs leading-relaxed text-muted-foreground">{audioCredits}</p>}
+            {motionVersion === "acuarela" && <p className="mt-3 text-xs leading-relaxed text-muted-foreground">{pick(audioCredits)}</p>}
           </div>
         </div>
       </section>
@@ -173,7 +182,7 @@ export default function Home() {
                 <Painted name="carpintero" className="w-full" />
               </figure>
             </div>
-            <HandNote className="mt-2 text-right text-lg text-primary">carpintero cariamarillo</HandNote>
+            <HandNote className="mt-2 text-right text-lg text-primary">{lang === "es" ? "carpintero cariamarillo" : "golden-cheeked woodpecker"}</HandNote>
           </div>
         </div>
       </section>
@@ -230,6 +239,6 @@ export default function Home() {
           </div>
         </div>
       </section>
-    </>
+    </div>
   );
 }

@@ -4,9 +4,10 @@ import { useLang } from "@/lib/i18n";
 
 const base = import.meta.env.BASE_URL;
 
+// Cada versión tiene su archivo en español y en inglés (la de fotos solo existe en español).
 const VERSIONS = {
-  fotos: { src: "media/casa-angelica-motion.mp4", poster: "media/casa-angelica-motion-poster.jpg", sound: false },
-  acuarela: { src: "media/casa-angelica-acuarela.mp4", poster: "media/casa-angelica-acuarela-poster.jpg", sound: true },
+  fotos: { src: { es: "media/casa-angelica-motion.mp4", en: "media/casa-angelica-motion.mp4" }, poster: { es: "media/casa-angelica-motion-poster.jpg", en: "media/casa-angelica-motion-poster.jpg" }, sound: false },
+  acuarela: { src: { es: "media/casa-angelica-acuarela.mp4", en: "media/casa-angelica-acuarela-en.mp4" }, poster: { es: "media/casa-angelica-acuarela-poster.jpg", en: "media/casa-angelica-acuarela-en-poster.jpg" }, sound: true },
 } as const;
 
 // Motion graphic de un minuto (docs/MOTION-NARRATIVA.md). Se reproduce en bucle y sin sonido.
@@ -47,8 +48,8 @@ export function MotionVideo() {
 
   const label =
     lang === "es"
-      ? "Video de un minuto: Casa de Angélica en La Crucecita, Huatulco. Cuatro habitaciones con entrada propia, desayuno de lunes a viernes, palapa y alberca, bahías cercanas, taxis bajo llamada y opciones de tours."
-      : "One-minute video: Casa de Angélica in La Crucecita, Huatulco. Four rooms with private entrances, weekday breakfast, palapa and pool, nearby bays, taxis on call and tour options.";
+      ? "Video de un minuto pintado en acuarela: Casa de Angélica en La Crucecita, Huatulco. El bienteveo, la alberca, el desayuno, las cuatro habitaciones, la palapa con un carpintero, las bahías cercanas, taxis y tours."
+      : "One-minute watercolor video: Casa de Angélica in La Crucecita, Huatulco. The great kiskadee, the pool, breakfast, the four rooms, the palapa with a woodpecker, nearby bays, taxis and tours.";
   const soundLabel = muted
     ? lang === "es" ? "Escuchar el mar y los pájaros" : "Hear the sea and the birds"
     : lang === "es" ? "Silenciar" : "Mute";
@@ -58,8 +59,9 @@ export function MotionVideo() {
       <video
         ref={ref}
         className="h-full w-full object-cover"
-        src={base + v.src}
-        poster={base + v.poster}
+        key={lang}
+        src={base + v.src[lang]}
+        poster={base + v.poster[lang]}
         muted
         loop
         playsInline

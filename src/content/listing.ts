@@ -60,10 +60,12 @@ const p = (name: string, width: number, height: number, es: string, en: string):
 
 // Versión del video de la portada. "fotos": recorrido con las fotos de la casa (sin sonido).
 // "acuarela": diario pintado con oleaje, bienteveo y carpintero (con botón para activar el sonido).
-export const motionVersion: "fotos" | "acuarela" = "fotos";
+export const motionVersion: "fotos" | "acuarela" = "acuarela";
 // Créditos de las grabaciones de la versión en acuarela (xeno-canto, CC BY-NC-SA).
-export const audioCredits =
-  "Sonidos. Bienteveo: Manuel Grosselet, La Crucecita (XC1088263); Richard E. Webster, Pluma Hidalgo (XC925828). Carpintero cariamarillo: Andrew Spencer, Parque Eco-arqueológico Copalita, La Crucecita (XC190557); Richard E. Webster, Parque Nacional Huatulco (XC928162). Grabaciones de xeno-canto.org, licencia CC BY-NC-SA. Oleaje: Mixkit.";
+export const audioCredits: Bilingual = {
+  es: "Sonidos. Bienteveo: Manuel Grosselet, La Crucecita (XC1088263); Richard E. Webster, Pluma Hidalgo (XC925828). Carpintero cariamarillo: Andrew Spencer, Parque Eco-arqueológico Copalita, La Crucecita (XC190557); Richard E. Webster, Parque Nacional Huatulco (XC928162). Grabaciones de xeno-canto.org, licencia CC BY-NC-SA. Oleaje: Mixkit.",
+  en: "Sounds. Great kiskadee: Manuel Grosselet, La Crucecita (XC1088263); Richard E. Webster, Pluma Hidalgo (XC925828). Golden-cheeked woodpecker: Andrew Spencer, Copalita Eco-archaeological Park, La Crucecita (XC190557); Richard E. Webster, Huatulco National Park (XC928162). Recordings from xeno-canto.org, CC BY-NC-SA license. Waves: Mixkit.",
+};
 
 export const photos = {
   alberca: p("alberca-casa-sierra", 1920, 2558, "Alberca de 12 metros junto a la casa, con la sierra verde al fondo", "12-meter pool beside the house, with the green hills behind"),
