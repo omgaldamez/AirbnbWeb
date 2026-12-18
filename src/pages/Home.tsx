@@ -7,6 +7,7 @@ import { Img, Gallery } from "@/components/Gallery";
 import { Narrative } from "@/components/Narrative";
 import { MotionVideo } from "@/components/MotionVideo";
 import { WaveEdge } from "@/components/WaveEdge";
+import { HandNote, Painted } from "@/components/Painted";
 import { BookButton } from "@/components/BookButton";
 import { WaveReveal } from "@/components/WaveReveal";
 
@@ -40,7 +41,8 @@ export default function Home() {
 
       {/* Portada */}
       <section className="container grid gap-8 pt-8 md:grid-cols-12 md:items-end md:pt-14">
-        <div className="md:col-span-7 md:pb-6">
+        <div className="relative md:col-span-7 md:pb-6">
+          <Painted name="pajaros" className="absolute -top-2 right-2 w-28 opacity-80 md:right-16 md:top-0 md:w-44" />
           <h1 className="display text-[17vw] text-foreground md:text-[7.4vw] xl:text-[7rem]">
             {listing.heroTitle[lang].map((line, i) => (
               <span key={i} className="block">
@@ -54,7 +56,8 @@ export default function Home() {
             <p className="max-w-xs text-sm text-muted-foreground">{proof}</p>
           </div>
         </div>
-        <div className="md:col-span-5">
+        <div className="relative md:col-span-5">
+          <Painted name="sol" className="absolute -right-6 -top-10 w-32 md:-right-14 md:-top-14 md:w-44" />
           <div className="relative aspect-[4/5] overflow-hidden rounded-t-xl bg-muted">
             <Img photo={photos.alberca} priority sizes="(min-width: 768px) 42vw, 100vw" />
             {/* La foto termina en oleaje: arena, durazno y el color de la página */}
@@ -77,6 +80,11 @@ export default function Home() {
           <div className="md:col-span-5 md:col-start-2">
             <h2 className="heading text-3xl md:text-5xl">{t("videoTitle")}</h2>
             <p className="mt-4 max-w-md text-lg leading-relaxed text-muted-foreground">{t("videoText")}</p>
+            <figure className="mt-8 max-w-sm" aria-hidden="true">
+              <Painted name="bienteveo" className="w-64 md:w-80" />
+              <HandNote className="mt-1 text-2xl text-foreground">Luis bienteveo</HandNote>
+              <HandNote className="text-lg text-primary">Pitangus sulphuratus</HandNote>
+            </figure>
           </div>
           <div className="mx-auto w-full max-w-[360px] md:col-span-4 md:col-start-8">
             <div className="aspect-[9/16] overflow-hidden rounded-[28px] bg-muted shadow-[0_24px_60px_-30px_hsl(var(--foreground)/0.45)]">
@@ -136,7 +144,8 @@ export default function Home() {
               ))}
             </ul>
 
-            <div className="mt-10 rounded-xl bg-durazno p-8 text-foreground">
+            <div className="relative mt-10 rounded-xl bg-durazno p-8 text-foreground">
+              <Painted name="ramita2" className="absolute -top-10 right-6 w-16 rotate-12" />
               <h3 className="heading text-2xl">{t("groupTitle")}</h3>
               <p className="mt-3 max-w-md leading-relaxed">{t("groupText")}</p>
             </div>
@@ -152,13 +161,19 @@ export default function Home() {
           </div>
           <div className="md:col-span-4 md:col-start-9">
             <h2 className="heading text-3xl md:text-4xl">{t("commonTitle")}</h2>
-            <ul className="mt-6 space-y-3 text-lg leading-snug">
-              {listing.common.map((c) => (
-                <li key={c.es} className="border-l-2 border-coral pl-4">
-                  {pick(c)}
-                </li>
-              ))}
-            </ul>
+            <div className="mt-6 flex items-start gap-6">
+              <ul className="flex-1 space-y-3 text-lg leading-snug">
+                {listing.common.map((c) => (
+                  <li key={c.es} className="border-l-2 border-coral pl-4">
+                    {pick(c)}
+                  </li>
+                ))}
+              </ul>
+              <figure className="w-16 shrink-0 md:w-20" aria-hidden="true">
+                <Painted name="carpintero" className="w-full" />
+              </figure>
+            </div>
+            <HandNote className="mt-2 text-right text-lg text-primary">carpintero cariamarillo</HandNote>
           </div>
         </div>
       </section>
@@ -182,7 +197,10 @@ export default function Home() {
 
       {/* Más fotos */}
       <section className="container mt-24 md:mt-32">
-        <h2 className="heading mb-8 text-3xl md:text-4xl">{t("galleryTitle")}</h2>
+        <div className="relative">
+          <h2 className="heading mb-8 text-3xl md:text-4xl">{t("galleryTitle")}</h2>
+          <Painted name="ramita1" className="absolute -top-6 right-2 w-14 md:right-10 md:w-16" />
+        </div>
         <Gallery photos={gallery} />
       </section>
 
@@ -201,6 +219,17 @@ export default function Home() {
           </ul>
         </section>
       )}
+      {/* Cierre pintado: la bahía al amanecer, como abre el video */}
+      <section className="container mt-24 md:mt-32">
+        <div className="mx-auto max-w-xl text-center">
+          <Painted name="bahia" className="fade-x mx-auto w-full" />
+          <p className="heading -mt-4 text-3xl md:text-4xl">{listing.name}</p>
+          <HandNote className="mt-1 text-2xl text-primary">La Crucecita, Huatulco</HandNote>
+          <div className="mt-6 flex justify-center">
+            <BookButton />
+          </div>
+        </div>
+      </section>
     </>
   );
 }

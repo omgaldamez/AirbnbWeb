@@ -4,6 +4,7 @@ import { Seo } from "@/components/Seo";
 import { Img } from "@/components/Gallery";
 import { HuatulcoMap } from "@/components/HuatulcoMap";
 import { WaveReveal } from "@/components/WaveReveal";
+import { Painted } from "@/components/Painted";
 
 export default function Location() {
   const { t, pick, lang } = useLang();
@@ -24,12 +25,19 @@ export default function Location() {
       </p>
       <p className="mt-1 text-sm text-muted-foreground">{t("approxLocation")}</p>
 
-      <h2 className="heading mt-10 text-3xl">{t("nearby")}</h2>
+      <Painted name="mar" className="fade-x mt-8 w-full opacity-90" />
+      <div className="relative">
+        <h2 className="heading mt-8 text-3xl">{t("nearby")}</h2>
+        <Painted name="pajaros" className="absolute -top-2 right-0 w-28 opacity-80 md:w-36" />
+      </div>
       <div className="mt-6">
         <HuatulcoMap />
       </div>
 
-      <h2 className="heading mt-14 text-3xl">{t("gettingAround")}</h2>
+      <div className="relative mt-14">
+        <h2 className="heading text-3xl">{t("gettingAround")}</h2>
+        <Painted name="sol" className="absolute -top-10 right-4 w-20 md:w-24" />
+      </div>
       <div className="mt-6 grid gap-4 md:grid-cols-2">
         {listing.transport.map((tr) => (
           <div key={tr.title.es} className="rounded-xl bg-card p-6">

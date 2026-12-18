@@ -105,6 +105,29 @@
   .wave-reveal[data-shown="true"] .wave-curtain-move { transition: none; }
 }
 
+/* Acuarela: elementos pintados del video y letra a mano. */
+.painted {
+  height: auto;
+  clip-path: inset(0 100% 0 0);
+}
+.painted[data-shown="true"] {
+  clip-path: inset(0 0 0 0);
+  transition: clip-path 1.4s cubic-bezier(0.45, 0, 0.2, 1);
+}
+.hand {
+  font-family: "Caveat", cursive;
+  font-weight: 500;
+  line-height: 1.1;
+}
+.fade-x {
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent);
+  mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent);
+}
+@media (prefers-reduced-motion: reduce) {
+  .painted { clip-path: none; }
+  .painted[data-shown="true"] { transition: none; }
+}
+
 /* Bordes de ola: separan el hero y el pie de página. Se mueven muy despacio. */
 .wave-edge path {
   animation: wave-edge 14s ease-in-out infinite alternate;
